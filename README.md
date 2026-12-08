@@ -203,7 +203,6 @@ fraud-investigation-agent/
 ├── graph/                # TigerGraph GSQL schemas, loading scripts, and query files
 ├── data/                 # Synthetic fraud dataset (JSON graph, raw CSVs, data generator)
 ├── agent/                # LangGraph forensic investigation agent (planner, nodes, tools)
-├── ml/                   # Placeholder ML interface (stub only, not used by the pipeline)
 ├── tests/                # Comprehensive test suite
 │   ├── evaluation/       # Phase 9 evaluation suite (determinism, risk, agent, performance)
 │   ├── fixtures/         # Behavioral evaluation fixtures (evaluation_cases.json)
@@ -407,7 +406,7 @@ PaySim is itself simulated and has no devices or IPs, so only layering, merchant
 - **Local Simulator Baseline $\ne$ Production Latency:** Local simulator evaluation established an internal baseline of approximately **2.5–3.6 ms** for the tested synthetic scenarios. Production deployments incorporating a live distributed TigerGraph cluster, network serialization, database connection pooling, and remote LLM reasoning would change latency substantially.
 - **Synthetic Data:** The dataset is synthetic (RFC 5737 / RFC 2606 compliant) and does not capture the full chaotic entropy of real-world banking transaction feeds.
 - **TigerGraph Not Yet Exercised:** The repository provides TigerGraph GSQL schemas, loading jobs, and queries in `graph/`, but they have not been run against a live TigerGraph instance, and `docker-compose.yml` does not include one. All tests and benchmarks execute against the in-memory Python graph simulator for reproducible zero-dependency evaluation. Treat the GSQL files as a reviewed design, not a validated deployment, until `./scripts/validate_tigergraph.sh` has been run against a live instance (see `graph/README.md`).
-- **ML Layer Is a Stub:** `ml/` contains only an interface placeholder with hard-coded heuristic scoring. No model is trained or used by the pipeline; all risk scoring comes from the deterministic rule engine.
+- **No Machine Learning:** All risk scoring comes from the deterministic rule engine; no model is trained or used. A placeholder `ml/` stub was removed rather than left implying otherwise.
 - **Rule Severity $\ne$ Statistical Fraud Probabilities:** Heuristic risk scores reflect deterministic rule evaluation, not calibrated Bayesian probabilities of criminal fraud.
 - **Confidence is Evidentiary Support:** Evidentiary confidence measures completeness of corroborating graph facts, not statistical likelihood of guilt.
 - **Advisory Recommendations:** Action plans provide decision-support guidance for human analysts and do not automatically execute adverse actions without human oversight.
@@ -416,7 +415,7 @@ PaySim is itself simulated and has no devices or IPs, so only layering, merchant
 
 ## Roadmap
 
-Phases 1–10 below are complete for the simulator-backed system. Not yet done: validating the GSQL against a live TigerGraph cluster, and a trained ML model (`ml/` is a stub).
+Phases 1–10 below are complete for the simulator-backed system. Not yet done: running `scripts/validate_tigergraph.sh` against a live TigerGraph cluster, running `scripts/evaluate_paysim.py` on the real PaySim file, and any trained ML model.
 
 - **Phase 1 — Foundation Architecture & Scaffolding** ✅
 - **Phase 2 — TigerGraph Queries & Schema Modeling** ✅
