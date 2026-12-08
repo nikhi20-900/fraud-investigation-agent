@@ -28,3 +28,27 @@ services:
       - "5173:80"
     depends_on:
       - backend
+
+  # Optional: live TigerGraph for validating graph/*.gsql.
+  # Start with: docker compose --profile tigergraph up -d tigergraph
+  # Then run:   ./scripts/validate_tigergraph.sh
+  tigergraph:
+    profiles: ["tigergraph"]
+    image: tigergraph/community:4.2.2
+    container_name: fraud-investigation-tigergraph
+    platform: linux/amd64
+    ports:
+      - "14022:22"
+      - "9000:9000"
+      - "14240:14240"
+    ulimits:
+      nofile:
+        soft: 1000000
+        hard: 1000000
+    volumes:
+      - ./graph:/home/tigergraph/mydata/graph:ro
+      - ./data/raw:/home/tigergraph/mydata/raw:ro
+      - tg-data:/home/tigergraph/data
+
+volumes:
+  tg-data:
