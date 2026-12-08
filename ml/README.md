@@ -1,4 +1,6 @@
-# Machine Learning Component (Phase 1 Placeholder)
+# Machine Learning Component (Placeholder, Not Wired In)
+
+> **Status:** stub only. Nothing here is trained, and the investigation pipeline does not call it. Risk scoring comes from the deterministic rule engine in `backend/`.
 
 Defines machine learning models, feature engineering pipelines, and anomaly detection services.
 
