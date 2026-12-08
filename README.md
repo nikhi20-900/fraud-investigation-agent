@@ -1,5 +1,7 @@
 # Agentic Fraud Investigation Agent
 
+[![CI](https://github.com/nikhi20-900/fraud-investigation-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/nikhi20-900/fraud-investigation-agent/actions/workflows/ci.yml)
+
 A forensic intelligence platform combining graph relationship analytics, deterministic heuristic detection, agentic LangGraph reasoning, independent risk/uncertainty scoring, and auditable Next Best Action recommendations.
 
 ```text
