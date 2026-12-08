@@ -70,6 +70,18 @@ gsql -g FraudNetworkGraph 'RUN LOADING JOB load_fraud_data USING \
 
 ---
 
-## 4. Local Development Fallback Simulator
+## 4. Validating Against a Live TigerGraph
+
+The GSQL files are checked offline by `backend/tests/test_gsql_contract.py` (LOAD columns vs CSV headers, attribute counts, dangling IDs). That does not prove they run on TigerGraph. To check that, with Docker installed:
+
+```bash
+./scripts/validate_tigergraph.sh
+```
+
+The script starts the optional `tigergraph` service (Community 4.2.2, ~2 GB image, amd64), applies the schema, installs the queries, runs the loading job, then compares vertex/edge counts with the CSVs and the `find_shared_devices` / `find_shared_ips` results with the simulator. The report is written to `data/tigergraph_validation.json`. Until this has been run and passes, treat the GSQL as unvalidated.
+
+---
+
+## 5. Local Development Fallback Simulator
 
 For rapid offline iteration and automated CI/CD testing without a live TigerGraph server, `backend/app/services/graph_service.py` provides an in-memory graph simulator that reads `data/synthetic_fraud_graph.json` and executes the exact logic of all 6 GSQL queries.

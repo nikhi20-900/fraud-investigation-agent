@@ -266,7 +266,7 @@ npm run dev
 To run the complete automated test suite and production build verification:
 
 ```bash
-# Comprehensive script: data generator + 92 backend tests + frontend build
+# Comprehensive script: data generator + 97 backend tests + frontend build
 ./tests/run_tests.sh
 
 # Run standalone Phase 9 evaluation harness
@@ -297,7 +297,7 @@ Agent Grounding: PASS (133/133 entities verified, 0 hallucinations)
 API Robustness: PASS (422 validation, 404 unknown, 0 data leakage)
 Performance Baseline: PASS (2.5–3.6 ms local simulator baseline)
 
-Overall: PASS (92/92 automated tests passing)
+Overall: PASS (97/97 automated tests passing)
 ======================================================================
 ```
 
@@ -393,7 +393,7 @@ docker compose up --build
 
 - **Local Simulator Baseline $\ne$ Production Latency:** Local simulator evaluation established an internal baseline of approximately **2.5–3.6 ms** for the tested synthetic scenarios. Production deployments incorporating a live distributed TigerGraph cluster, network serialization, database connection pooling, and remote LLM reasoning would change latency substantially.
 - **Synthetic Data:** The dataset is synthetic (RFC 5737 / RFC 2606 compliant) and does not capture the full chaotic entropy of real-world banking transaction feeds.
-- **TigerGraph Not Yet Exercised:** The repository provides TigerGraph GSQL schemas, loading jobs, and queries in `graph/`, but they have not been run against a live TigerGraph instance, and `docker-compose.yml` does not include one. All tests and benchmarks execute against the in-memory Python graph simulator for reproducible zero-dependency evaluation. Treat the GSQL files as a reviewed design, not a validated deployment.
+- **TigerGraph Not Yet Exercised:** The repository provides TigerGraph GSQL schemas, loading jobs, and queries in `graph/`, but they have not been run against a live TigerGraph instance, and `docker-compose.yml` does not include one. All tests and benchmarks execute against the in-memory Python graph simulator for reproducible zero-dependency evaluation. Treat the GSQL files as a reviewed design, not a validated deployment, until `./scripts/validate_tigergraph.sh` has been run against a live instance (see `graph/README.md`).
 - **ML Layer Is a Stub:** `ml/` contains only an interface placeholder with hard-coded heuristic scoring. No model is trained or used by the pipeline; all risk scoring comes from the deterministic rule engine.
 - **Rule Severity $\ne$ Statistical Fraud Probabilities:** Heuristic risk scores reflect deterministic rule evaluation, not calibrated Bayesian probabilities of criminal fraud.
 - **Confidence is Evidentiary Support:** Evidentiary confidence measures completeness of corroborating graph facts, not statistical likelihood of guilt.
