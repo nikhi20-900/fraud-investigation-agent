@@ -266,7 +266,7 @@ npm run dev
 To run the complete automated test suite and production build verification:
 
 ```bash
-# Comprehensive script: data generator + 97 backend tests + frontend build
+# Comprehensive script: data generator + 101 backend tests + frontend build
 ./tests/run_tests.sh
 
 # Run standalone Phase 9 evaluation harness
@@ -297,7 +297,7 @@ Agent Grounding: PASS (133/133 entities verified, 0 hallucinations)
 API Robustness: PASS (422 validation, 404 unknown, 0 data leakage)
 Performance Baseline: PASS (2.5–3.6 ms local simulator baseline)
 
-Overall: PASS (97/97 automated tests passing)
+Overall: PASS (101/101 automated tests passing)
 ======================================================================
 ```
 
@@ -386,6 +386,19 @@ docker compose up --build
 - **No Real Customer Data:** All names, SSN hashes, card numbers, IP addresses, emails, and transaction amounts are synthetically generated under RFC compliance standards.
 - **Safe Environment Configuration:** Environment variables are managed via `.env.example`. Actual `.env` files and secrets are strictly ignored by `.gitignore`.
 - **API Error Sanitization:** Verified by automated robustness tests—API error payloads never leak internal stack traces, local filesystem paths, environment variables, or Python exception objects.
+
+---
+
+## Evaluating on a Public Dataset (PaySim)
+
+The reported results above use the project's synthetic graph only. To test the transaction-based detectors on labelled public data, download PaySim from Kaggle ("Synthetic Financial Datasets For Fraud Detection") and run:
+
+```bash
+python scripts/evaluate_paysim.py path/to/PS_20174392719_1491204439457_log.csv \
+    --max-rows 100000 --benign-sample 1000
+```
+
+PaySim is itself simulated and has no devices or IPs, so only layering, merchant concentration and velocity can fire; the other three detectors are reported as not applicable. The script reports recall, false-positive rate and the precision implied at the dataset's natural fraud prevalence, and writes `data/paysim_evaluation.json`. No real-PaySim results are published here yet. The test suite only checks the adapter against a tiny hand-made file in PaySim's format (`tests/fixtures/paysim_format_sample.csv`).
 
 ---
 

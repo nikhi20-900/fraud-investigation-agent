@@ -126,14 +126,14 @@ LangGraph provides the stateful multi-step agentic reasoning loop (`agent/agent.
    - Strictly advisory actions designed for human investigator review.
 
 6. **Evaluation & Verification Harness (`tests/evaluation/`)**:
-   - 97 automated tests validating correctness, determinism, grounding integrity, and performance baselines.
+   - 101 automated tests validating correctness, determinism, grounding integrity, and performance baselines.
 
 ---
 
 ## 4. Evaluation & Verification (Phase 9 Summary)
 
 The evaluation suite (`tests/run_evaluation.py`) rigorously validates the architecture:
-- **Test Suite:** **97/97 tests passing** (0 regressions).
+- **Test Suite:** **101/101 tests passing** (0 regressions).
 - **Scenario Coverage:** 100% pass across 7 synthetic scenarios.
 - **Determinism:** `Run 1 == Run 2 == Run 3` verified across scores, tiers, findings, and action rankings.
 - **Grounding Integrity:** 133/133 entities verified; 0 fabricated account, device, IP, transaction, or merchant IDs.
