@@ -18,7 +18,7 @@ The evaluation was executed 100% offline using the synthetic fraud graph dataset
 
 | Evaluation Category | Status | Summary Finding |
 |:---|:---:|:---|
-| **Comprehensive Test Suite** | **PASS** | 97/97 tests passing with zero regressions across unit, integration, and evaluation suites. |
+| **Comprehensive Test Suite** | **PASS** | 101/101 tests passing with zero regressions across unit, integration, and evaluation suites. |
 | **Scenario Coverage** | **PASS** | 100% coverage across 7 synthetic scenarios (Normal, Device Ring, IP Cluster, Merchant Collusion, Layering, Velocity, Multi-Account). |
 | **Determinism** | **PASS** | `Run 1 == Run 2 == Run 3` verified across 4 representative accounts for risk scores, tiers, findings, entities, and actions. |
 | **Risk Engine** | **PASS** | Mathematical score boundedness [0.0, 100.0], qualitative ordering invariants preserved, and strict independence between risk and uncertainty. |
